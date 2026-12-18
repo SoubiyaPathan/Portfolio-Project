@@ -1,0 +1,9 @@
+@"
+node_modules/
+**/node_modules/
+dist/
+.angular/
+target/
+.env
+.env.local
+"@ | Set-Content -Path .gitignore -Encoding UTF8

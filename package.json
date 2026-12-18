@@ -1,0 +1,13 @@
+{
+  "name": "projecct",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "frontend": "npm start --prefix \"portfolio\"",
+    "backend": "cd /d \"MyPortfolio\" && mvnw.cmd spring-boot:run",
+    "dev": "concurrently -k -n \"ANGULAR,SPRING\" -c \"cyan,green\" \"npm run frontend\" \"npm run backend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
