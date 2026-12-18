@@ -14,7 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/responsibility")
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(originPatterns = {"http://localhost:4200", "https://*.vercel.app"})
 public class ExperienceResponsibilityController {
 
     @Autowired
