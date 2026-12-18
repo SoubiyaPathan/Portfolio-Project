@@ -1,0 +1,121 @@
+<section id="skills" class="skills-section">
+
+  <div class="skills-container">
+
+    <!-- Section Heading -->
+    <div class="skills-heading">
+      <span class="section-tag">WHAT I BRING TO THE TABLE</span>
+      <h2>My <span>Skills</span></h2>
+      <p>
+        A combination of technical expertise and interpersonal
+        abilities that help me build effective software solutions.
+      </p>
+      <div class="heading-line"></div>
+    </div>
+
+    <!-- Technical Skills -->
+    <div class="skill-section-header">
+      <div class="header-icon">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8">
+          <path d="m8 8-4 4 4 4"/>
+          <path d="m16 8 4 4-4 4"/>
+          <path d="m14 4-4 16"/>
+        </svg>
+      </div>
+
+      <div>
+        <h3>Technical Skills</h3>
+        <p>Technologies and tools I work with</p>
+      </div>
+    </div>
+
+    <!-- Technical Skills Grid -->
+    <div class="technical-grid">
+
+      <div class="technical-card"
+           *ngFor="let skill of technicalSkills; let i = index">
+
+        <div class="technical-card-top">
+          <div class="skill-symbol">
+            <span>{{ skill.skillName.charAt(0) }}</span>
+          </div>
+
+          <span class="skill-index">
+            {{ (i + 1) < 10 ? '0' + (i + 1) : i + 1 }}
+          </span>
+        </div>
+
+        <h4>{{ skill.skillName }}</h4>
+
+        <p class="skill-category">{{ skill.category }}</p>
+
+        <div class="skill-progress"
+             *ngIf="skill.proficiency !== null &&
+                    skill.proficiency !== undefined">
+
+          <div class="progress-info">
+            <span>Proficiency</span>
+            <span>{{ skill.proficiency }}%</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill"
+                 [style.width.%]="skill.proficiency">
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Soft Skills -->
+    <div class="soft-section">
+
+      <div class="skill-section-header">
+        <div class="header-icon soft-icon">
+          <svg viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="8" r="3"/>
+            <path d="M3 20v-1a6 6 0 0 1 12 0v1"/>
+            <path d="M16 5a3 3 0 0 1 0 6"/>
+            <path d="M18 14a5 5 0 0 1 3 5v1"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3>Soft Skills</h3>
+          <p>Personal qualities and professional strengths</p>
+        </div>
+      </div>
+
+      <div class="soft-skills-grid">
+
+        <div class="soft-skill-card"
+             *ngFor="let skill of softSkills; let i = index">
+
+          <div class="soft-skill-number">
+            {{ (i + 1) < 10 ? '0' + (i + 1) : i + 1 }}
+          </div>
+
+          <div>
+            <h4>{{ skill.skillName }}</h4>
+            <p>{{ skill.description }}</p>
+          </div>
+
+          <div class="soft-check">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2">
+              <path d="m5 12 4 4L19 6"/>
+            </svg>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

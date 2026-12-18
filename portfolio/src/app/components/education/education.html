@@ -1,0 +1,113 @@
+
+<section id="education" class="education-section">
+
+  <div class="education-container">
+
+    <!-- Heading -->
+    <div class="education-heading">
+      <span class="section-tag">MY JOURNEY</span>
+      <h2>Education <span>& Learning</span></h2>
+      <p>
+        Building my knowledge, developing my skills, and growing
+        through every stage of my academic journey.
+      </p>
+      <div class="heading-line"></div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="education-message">
+      Loading education details...
+    </div>
+
+    <!-- Empty -->
+    <div *ngIf="!loading && education.length === 0"
+         class="education-message">
+      No education details available.
+    </div>
+
+    <!-- Education Cards -->
+    <div class="education-grid"
+         *ngIf="!loading && education.length > 0">
+
+      <article class="education-card"
+               *ngFor="let item of education; let i = index">
+
+        <!-- Card Header -->
+        <div class="card-top">
+          <div class="education-icon">
+            <svg *ngIf="i === 0" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.7">
+              <path d="M2 10l10-6 10 6-10 6-10-6Z"/>
+              <path d="M6 12v5c3.5 3 8.5 3 12 0v-5"/>
+              <path d="M22 10v6"/>
+            </svg>
+
+            <svg *ngIf="i !== 0" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.7">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+            </svg>
+          </div>
+
+          <span class="education-number">
+            0{{ i + 1 }}
+          </span>
+        </div>
+
+        <!-- Qualification -->
+        <div class="qualification-row">
+          <span class="qualification-badge">
+            {{ item.qualification }}
+          </span>
+
+          <span class="education-years">
+            {{ item.startYear }} – {{ item.endYear }}
+          </span>
+        </div>
+
+        <!-- Institution -->
+        <h3>{{ item.institutionName }}</h3>
+
+        <p class="specialization">
+          {{ item.specialization }}
+        </p>
+
+        <!-- Location -->
+        <div class="education-location">
+          <svg viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+          <span>{{ item.location }}</span>
+        </div>
+
+        <!-- Score -->
+        <div class="score-container">
+          <div>
+            <span class="score-label">ACADEMIC PERFORMANCE</span>
+            <span class="score-type">{{ item.scoreType }}</span>
+          </div>
+
+          <div class="score-value">
+            {{ item.score }}
+            <small>{{ item.scoreType }}</small>
+          </div>
+        </div>
+
+      </article>
+
+    </div>
+
+    <!-- Bottom Text -->
+    <div class="education-footer"
+         *ngIf="!loading && education.length > 0">
+      <span></span>
+      <p>Every achievement is another step towards my goals.</p>
+      <span></span>
+    </div>
+
+  </div>
+</section>

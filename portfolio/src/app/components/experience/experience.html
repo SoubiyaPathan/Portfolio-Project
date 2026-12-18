@@ -1,0 +1,82 @@
+
+<section id="experience" class="experience-section">
+  <div class="experience-container">
+
+    <div class="section-heading">
+      <span class="section-subtitle">MY PROFESSIONAL JOURNEY</span>
+      <h2>Work Experience</h2>
+      <p class="section-description">
+        My professional journey, technical contributions, and career growth.
+      </p>
+    </div>
+
+    <div class="experience-timeline">
+
+      <!-- Experience Loop -->
+      <div class="timeline-item" *ngFor="let job of experience; let i = index">
+
+        <div class="timeline-marker">
+          <span>{{ i + 1 }}</span>
+        </div>
+
+        <div class="experience-card">
+
+          <div class="experience-header">
+
+            <div class="company-info">
+              <span class="employment-badge">
+                {{ job.employmentType }}
+              </span>
+
+              <h3>{{ job.jobTitle }}</h3>
+              <h4>{{ job.companyName }}</h4>
+
+              <p class="client-name" *ngIf="job.clientName">
+                <i class="fa-solid fa-building"></i>
+                Client: {{ job.clientName }}
+              </p>
+            </div>
+
+            <div class="experience-meta">
+              <span>
+                <i class="fa-regular fa-calendar"></i>
+                {{ job.startDate | date:'MMM yyyy' }} -
+                {{ job.isCurrent ? 'Present' : (job.endDate | date:'MMM yyyy') }}
+              </span>
+
+              <span>
+                <i class="fa-solid fa-location-dot"></i>
+                {{ job.location }}
+              </span>
+            </div>
+
+          </div>
+
+          <div class="card-divider"></div>
+
+          <!-- Responsibilities must be inside job loop -->
+          <div class="responsibilities"
+               *ngIf="job.responsibilities?.length">
+
+            <h5>Key Responsibilities & Achievements</h5>
+
+            <ul>
+              <li *ngFor="let item of job.responsibilities">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>{{ item.responsibility }}</span>
+              </li>
+            </ul>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="!loading && experience.length === 0">
+        No professional experience available.
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,84 @@
+<section id="contact" class="section alternate-section">
+
+  <div class="section-heading">
+    <p>LET'S CONNECT</p>
+    <h2>Contact Me</h2>
+    <span style="color: #a78bfa;">Have an opportunity or project in mind? Let's talk!</span>
+  </div>
+
+  <div class="contact-card">
+
+    <form #contactForm="ngForm" (ngSubmit)="sendMessage()">
+
+      <!-- Name -->
+      <input type="text" name="visitorName" [(ngModel)]="contact.visitorName" placeholder="Your Name" required
+        minlength="2" #visitorName="ngModel" />
+
+      <small class="error-message" *ngIf="visitorName.invalid && visitorName.touched">
+        Please enter your name (minimum 2 characters).
+      </small>
+
+      <!-- Email -->
+      <input type="email" name="visitorEmail" [(ngModel)]="contact.visitorEmail" placeholder="Your Email" required email
+        #visitorEmail="ngModel" />
+
+      <small class="error-message" *ngIf="visitorEmail.invalid && visitorEmail.touched">
+        Please enter a valid email address.
+      </small>
+
+      <!-- Subject -->
+      <input type="text" name="subject" [(ngModel)]="contact.subject" placeholder="Subject" />
+
+      <!-- Message -->
+      <textarea name="message" [(ngModel)]="contact.message" rows="6" placeholder="Your Message" required minlength="10"
+        #message="ngModel"></textarea>
+
+      <small class="error-message" *ngIf="message.invalid && message.touched">
+        Message must contain at least 10 characters.
+      </small>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn primary-btn" [disabled]="contactForm.invalid || isSubmitting">
+
+        {{ isSubmitting ? 'Sent Successfully...' : 'Send Message' }}
+
+      </button>
+
+      <!-- Success Dialog -->
+      <div class="success-overlay" *ngIf="showSuccessDialog">
+
+        <div class="success-dialog">
+
+          <div class="success-icon">
+            <i class="pi pi-check"></i>
+          </div>
+
+          <h3>Message Sent Successfully!</h3>
+
+          <p>
+            Thank you for contacting me.
+            I'll get back to you as soon as possible.
+          </p>
+
+          <button type="button" class="btn primary-btn" (click)="closeSuccessDialog()">
+            OK
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Success Message -->
+      <p class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+      </p>
+
+      <!-- Error Message -->
+      <p class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+    </form>
+
+  </div>
+</section>

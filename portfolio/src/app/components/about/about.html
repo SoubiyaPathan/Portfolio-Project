@@ -1,0 +1,80 @@
+
+<section id="about" class="section about-section">
+
+  <!-- Section Heading -->
+  <div class="about-heading">
+    <div class="heading-top">
+      <!-- <span class="heading-number">01</span> -->
+      <span class="heading-label">GET TO KNOW ME</span>
+    </div>
+
+    <h2>Discover <span>My Story</span></h2>
+
+    <p>
+      A glimpse into my professional journey, skills, and passion for technology.
+    </p>
+  </div>
+
+  <!-- About Content -->
+  <div class="about-container">
+
+    <div class="about-intro">
+      <span class="about-tag">WHO I AM</span>
+
+      <h3>
+        Hello, I'm
+        <span>{{ personalInfo?.fullName || 'Your Name' }}</span>
+      </h3>
+
+      <h4>{{ personalInfo?.designation }}</h4>
+
+      <p>{{ personalInfo?.careerObjective }}</p>
+
+      <div class="about-highlight">
+        <span class="highlight-icon">✦</span>
+        <span>Passionate about building impactful software solutions.</span>
+      </div>
+    </div>
+
+    <div class="about-info">
+      <h3>Personal Information</h3>
+
+      <div class="about-details">
+
+        <div class="detail-item">
+          <span class="detail-icon">✉</span>
+          <div>
+            <small>Email Address</small>
+            <p>{{ personalInfo?.email }}</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon">☎</span>
+          <div>
+            <small>Phone Number</small>
+            <p>{{ personalInfo?.phone }}</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon">⌖</span>
+          <div>
+            <small>Location</small>
+            <p>{{ personalInfo?.location }}</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon">⌘</span>
+          <div>
+            <small>Current Role</small>
+            <p>{{ personalInfo?.designation }}</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

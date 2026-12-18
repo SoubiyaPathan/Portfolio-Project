@@ -1,0 +1,106 @@
+<!-- <section id="projects" class="section">
+    <div class="section-heading">
+      <p>WHAT I HAVE BUILT</p>
+      <h2>My Projects</h2>
+    </div>
+
+    <div class="card-grid">
+      <div class="project-card" *ngFor="let project of projects">
+        <img
+          [src]="project.projectImage || 'assets/project-placeholder.png'"
+          [alt]="project.projectTitle">
+
+        <div class="project-content">
+          <span class="card-label">{{ project.projectType }}</span>
+          <h3>{{ project.projectTitle }}</h3>
+          <p>{{ project.description }}</p>
+
+          <div class="project-links">
+            <a *ngIf="project.githubUrl"
+               [href]="project.githubUrl" target="_blank">
+              GitHub →
+            </a>
+
+            <a *ngIf="project.liveUrl"
+               [href]="project.liveUrl" target="_blank">
+              Live Demo →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+
+<section id="projects" class="section projects-section">
+
+  <!-- Section Heading -->
+  <div class="projects-heading">
+    <div class="projects-label">
+      <span>MY RECENT WORK</span>
+    </div>
+
+    <h2>Featured <span>Projects</span></h2>
+
+    <p>
+      Explore some of the projects I've developed using modern technologies
+      and creative problem-solving.
+    </p>
+  </div>
+
+  <!-- Projects Grid -->
+  <div class="projects-grid">
+
+    <div class="project-card" *ngFor="let project of projects">
+
+      <!-- Project Image -->
+      <div class="project-image">
+        <!-- <img
+          [src]="project.projectImage || 'assets/project-placeholder.png'"
+          [alt]="project.projectTitle"> -->
+        <img [src]="'http://localhost:8080' + project.projectImage" [alt]="project.projectTitle" />
+
+        <span class="project-category">
+          {{ project.projectType }}
+        </span>
+      </div>
+
+      <!-- Project Details -->
+      <div class="project-content">
+
+        <h3>{{ project.projectTitle }}</h3>
+
+        <p class="project-description">
+          {{ project.description }}
+        </p>
+
+        <!-- Technologies -->
+        <div class="project-technologies" *ngIf="project.technologies?.length">
+          <span *ngFor="let technology of project.technologies">
+            {{ technology.technologyName }}
+          </span>
+        </div>
+
+        <!-- Project Links -->
+        <div class="project-footer">
+
+          <a *ngIf="project.githubUrl" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer"
+            class="project-link">
+            <span>GitHub</span>
+            <span>↗</span>
+          </a>
+
+          <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer"
+            class="project-link live-link">
+            <span>Live Demo</span>
+            <span>↗</span>
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>
