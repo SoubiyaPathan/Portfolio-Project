@@ -7,7 +7,7 @@ import { ExperienceModel } from "../models/experience";
     providedIn:'root'
 })
 export class ExperienceService{
-    private apiUrl = 'http://localhost:8080/api/experience';
+    private apiUrl = 'https://vercel.app/api/experience';
 
     constructor(private http: HttpClient) {}
 

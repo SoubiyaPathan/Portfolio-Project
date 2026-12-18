@@ -10,7 +10,7 @@ import { ExperienceResponsibilityModel } from '../models/experience';
 })
 export class ExperienceResponsibilityService {
 
-  private apiUrl = 'http://localhost:8080/api/responsibility';
+  private apiUrl = 'https://vercel.app/api/responsibility';
 
   constructor(private http: HttpClient) {}
 

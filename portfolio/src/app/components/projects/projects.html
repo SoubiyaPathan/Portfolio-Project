@@ -18,12 +18,12 @@
           <div class="project-links">
             <a *ngIf="project.githubUrl"
                [href]="project.githubUrl" target="_blank">
-              GitHub →
+              GitHub â†’
             </a>
 
             <a *ngIf="project.liveUrl"
                [href]="project.liveUrl" target="_blank">
-              Live Demo →
+              Live Demo â†’
             </a>
           </div>
         </div>
@@ -58,7 +58,7 @@
         <!-- <img
           [src]="project.projectImage || 'assets/project-placeholder.png'"
           [alt]="project.projectTitle"> -->
-        <img [src]="'http://localhost:8080' + project.projectImage" [alt]="project.projectTitle" />
+        <img [src]="'https://vercel.app' + project.projectImage" [alt]="project.projectTitle" />
 
         <span class="project-category">
           {{ project.projectType }}
@@ -87,13 +87,13 @@
           <a *ngIf="project.githubUrl" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer"
             class="project-link">
             <span>GitHub</span>
-            <span>↗</span>
+            <span>â†—</span>
           </a>
 
           <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer"
             class="project-link live-link">
             <span>Live Demo</span>
-            <span>↗</span>
+            <span>â†—</span>
           </a>
 
         </div>

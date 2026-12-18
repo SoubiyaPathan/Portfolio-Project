@@ -7,7 +7,7 @@ import { PersonalInfo } from "../models/personal-info";
     providedIn:'root'
 })
 export class PersonalInfoService{
-    private apiUrl = 'http://localhost:8080/api/personalInfo';
+    private apiUrl = 'https://vercel.app/api/personalInfo';
 
     constructor(private http: HttpClient) {}
 

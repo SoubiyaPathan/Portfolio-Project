@@ -9,7 +9,7 @@
 // })
 // export class EducationService {
 
-//   private apiUrl = 'http://localhost:8080/api/education';
+//   private apiUrl = 'https://vercel.app/api/education';
 
 //   constructor(private http: HttpClient) {}
 
@@ -28,7 +28,7 @@ import { EducationModel } from '../models/education';
 })
 export class EducationService {
 
-  private apiUrl = 'http://localhost:8080/api/education';
+  private apiUrl = 'https://vercel.app/api/education';
 
   constructor(private http: HttpClient) {}
 

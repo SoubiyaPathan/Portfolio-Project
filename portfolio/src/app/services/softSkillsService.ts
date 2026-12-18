@@ -9,7 +9,7 @@ import { SoftSkillModel } from "../models/softSkills";
     providedIn:'root'
 })
 export class SoftSkillService{
-    private apiUrl = 'http://localhost:8080/api/softSkill';
+    private apiUrl = 'https://vercel.app/api/softSkill';
 
     constructor(private http: HttpClient) {}
 

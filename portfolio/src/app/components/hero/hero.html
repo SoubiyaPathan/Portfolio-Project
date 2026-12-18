@@ -25,7 +25,7 @@
 
 
   <div class="hero-image">
-    <img [src]="'http://localhost:8080' + personalInfo?.profileImage || '/Asserts/profile.png'" alt="Profile Image"
+    <img [src]="'https://vercel.app' + personalInfo?.profileImage || '/Asserts/profile.png'" alt="Profile Image"
       class="w-40 h-40 rounded-full object-cover" />
   </div>
 </section> -->
@@ -58,7 +58,7 @@
 
       <div class="hero-buttons">
         <a href="#projects" class="btn primary-btn">
-          Explore My Work <span>↗</span>
+          Explore My Work <span>â†—</span>
         </a>
 
         <a href="#contact" class="btn secondary-btn">
@@ -73,10 +73,10 @@
           [href]="personalInfo?.linkedinUrl || '#'"
           target="_blank"
           rel="noopener noreferrer">
-          LinkedIn ↗
+          LinkedIn â†—
         </a>
 
-        <a href="#projects">Projects ↗</a>
+        <a href="#projects">Projects â†—</a>
       </div>
 
     </div>
@@ -89,21 +89,21 @@
       <div class="hero-image">
         <img
           [src]="personalInfo?.profileImage
-            ? 'http://localhost:8080' + personalInfo.profileImage
+            ? 'https://vercel.app' + personalInfo.profileImage
             : 'assets/profile.png'"
           alt="Profile Image"
         />
       </div>
 
       <div class="profile-badge">
-        <span class="badge-icon">✦</span>
+        <span class="badge-icon">âœ¦</span>
         <div>
           <strong>Developer</strong>
           <small>Building digital solutions</small>
         </div>
       </div>
 
-      <div class="floating-decoration decoration-one">✧</div>
+      <div class="floating-decoration decoration-one">âœ§</div>
       <div class="floating-decoration decoration-two">+</div>
 
     </div>
