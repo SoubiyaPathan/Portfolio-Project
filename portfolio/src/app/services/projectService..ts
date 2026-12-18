@@ -9,7 +9,7 @@ import { ProjectModel } from "../models/Project";
     providedIn:'root'
 })
 export class ProjectService{
-    private apiUrl = 'https://vercel.app/api/project';
+    private apiUrl = 'https://portfolio-project-c9p6.vercel.app/api/project';
 
     constructor(private http: HttpClient) {}
 

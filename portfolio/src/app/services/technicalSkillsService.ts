@@ -8,7 +8,7 @@ import {  TechnicalSkillModel } from "../models/technicalSkills";
     providedIn:'root'
 })
 export class TechnicalSkillService{
-    private apiUrl = 'https://vercel.app/api/technicalSkills';
+    private apiUrl = 'https://portfolio-project-c9p6.vercel.app/api/technicalSkills';
 
     constructor(private http: HttpClient) {}
 
