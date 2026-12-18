@@ -7,3 +7,5 @@ target/
 .env
 .env.local
 "@ | Set-Content -Path .gitignore -Encoding UTF8
+.vercel
+.env*
