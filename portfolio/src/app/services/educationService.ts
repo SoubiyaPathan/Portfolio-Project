@@ -9,7 +9,7 @@
 // })
 // export class EducationService {
 
-//   private apiUrl = 'https://onrender.com/api/education';
+//   private apiUrl = 'https://myportfolio-backend-kcsv.onrender.com/api/education';
 
 //   constructor(private http: HttpClient) {}
 
@@ -28,7 +28,7 @@ import { EducationModel } from '../models/education';
 })
 export class EducationService {
 
-  private apiUrl = 'https://onrender.com/api/education';
+  private apiUrl = 'https://myportfolio-backend-kcsv.onrender.com/api/education';
 
   constructor(private http: HttpClient) {}
 

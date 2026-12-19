@@ -7,7 +7,7 @@ import { PersonalInfo } from "../models/personal-info";
     providedIn:'root'
 })
 export class PersonalInfoService{
-    private apiUrl = 'https://onrender.com/api/personalInfo';
+    private apiUrl = 'https://myportfolio-backend-kcsv.onrender.com/api/personalInfo';
 
     constructor(private http: HttpClient) {}
 

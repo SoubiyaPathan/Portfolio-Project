@@ -9,7 +9,7 @@ import { SoftSkillModel } from "../models/softSkills";
     providedIn:'root'
 })
 export class SoftSkillService{
-    private apiUrl = 'https://onrender.com/api/softSkill';
+    private apiUrl = 'https://myportfolio-backend-kcsv.onrender.com/api/softSkill';
 
     constructor(private http: HttpClient) {}
 

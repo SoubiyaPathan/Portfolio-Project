@@ -9,7 +9,7 @@ import { ProjectModel } from "../models/Project";
     providedIn:'root'
 })
 export class ProjectService{
-    private apiUrl = 'https://onrender.com/api/project';
+    private apiUrl = 'https://myportfolio-backend-kcsv.onrender.com/api/project';
 
     constructor(private http: HttpClient) {}
 

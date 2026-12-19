@@ -8,7 +8,7 @@ import {  TechnicalSkillModel } from "../models/technicalSkills";
     providedIn:'root'
 })
 export class TechnicalSkillService{
-    private apiUrl = 'https://onrender.com/api/technicalSkills';
+    private apiUrl = 'https://myportfolio-backend-kcsv.onrender.com/api/technicalSkills';
 
     constructor(private http: HttpClient) {}
 

@@ -10,7 +10,7 @@ import { ExperienceResponsibilityModel } from '../models/experience';
 })
 export class ExperienceResponsibilityService {
 
-  private apiUrl = 'https://onrender.com/api/responsibility';
+  private apiUrl = 'https://myportfolio-backend-kcsv.onrender.com/api/responsibility';
 
   constructor(private http: HttpClient) {}
 

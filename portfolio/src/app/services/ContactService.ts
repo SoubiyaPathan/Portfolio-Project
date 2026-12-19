@@ -12,7 +12,7 @@ import {
 })
 export class ContactService {
 
-  private apiUrl = 'https://onrender.com/api/contactInfo';
+  private apiUrl = 'https://myportfolio-backend-kcsv.onrender.com/api/contactInfo';
 
   constructor(private http: HttpClient) {}
 

@@ -7,7 +7,7 @@ import { ExperienceModel } from "../models/experience";
     providedIn:'root'
 })
 export class ExperienceService{
-    private apiUrl = 'https://onrender.com/api/experience';
+    private apiUrl = 'https://myportfolio-backend-kcsv.onrender.com/api/experience';
 
     constructor(private http: HttpClient) {}
 
