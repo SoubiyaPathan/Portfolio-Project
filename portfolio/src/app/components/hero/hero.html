@@ -1,36 +1,3 @@
-<!-- <section id="home" class="hero">
-  <div class="hero-content">
-    <p class="intro">HELLO, WELCOME TO MY PORTFOLIO</p>
-
-    <h1>
-      I'm <span>{{ personalInfo?.fullName || 'Your Name' }}</span>
-    </h1>
-
-    <h2>{{ personalInfo?.designation || 'Software Developer' }}</h2> -->
-
-    <!-- <p class="hero-description">
-      {{ personalInfo?.careerObjective || 'I build modern and scalable web applications.' }}
-    </p> -->
-
-    <!-- <div class="hero-buttons">
-      <a href="#projects" class="btn primary-btn">Explore My Work</a>
-      <a href="#contact" class="btn secondary-btn">Contact Me</a>
-    </div>
-
-    <div class="social-links">
-      <a [href]="personalInfo?.linkedinUrl || '#'" target="_blank">LinkedIn</a>
-      <a href="#projects">My Projects</a>
-    </div>
-  </div>
-
-
-  <div class="hero-image">
-    <img [src]="'https://portfolio-project-c9p6.vercel.app' + personalInfo?.profileImage || '/Asserts/profile.png'" alt="Profile Image"
-      class="w-40 h-40 rounded-full object-cover" />
-  </div>
-</section> -->
-
-
 <section id="home" class="hero">
   <div class="hero-container">
 
@@ -53,7 +20,8 @@
       </h2>
 
       <p class="hero-description">
-        {{ personalInfo?.careerObjective || 'Passionate about developing modern, scalable, and user-friendly applications.' }}
+        {{ personalInfo?.careerObjective || 'Passionate about developing modern, scalable, and user-friendly
+        applications.' }}
       </p>
 
       <div class="hero-buttons">
@@ -69,11 +37,8 @@
       <div class="hero-social">
         <span>Connect with me</span>
 
-        <a
-          [href]="personalInfo?.linkedinUrl || '#'"
-          target="_blank"
-          rel="noopener noreferrer">
-          LinkedIn 
+        <a [href]="personalInfo?.linkedinUrl || '#'" target="_blank" rel="noopener noreferrer">
+          LinkedIn
         </a>
 
         <a href="#projects">Projects</a>
@@ -87,12 +52,9 @@
       <div class="profile-glow"></div>
 
       <div class="hero-image">
-        <img
-          [src]="personalInfo?.profileImage
+        <img [src]="personalInfo?.profileImage
             ? 'https://portfolio-project-c9p6.vercel.app' + personalInfo.profileImage
-            : 'assets/profile.png'"
-          alt="Profile Image"
-        />
+            : 'assets/profile.png'" alt="Profile Image" />
       </div>
 
       <div class="profile-badge">
