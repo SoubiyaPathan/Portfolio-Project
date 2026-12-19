@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://onrender.com'
+  apiUrl: 'https://myportfolio-backend-kcsv.onrender.com/api'
 };
