@@ -10,7 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/technology")
-@CrossOrigin(originPatterns = {"http://localhost:4200", "https://*.vercel.app"})
+@CrossOrigin(originPatterns = {"http://localhost:4200", "https://*.vercel.app", "https://*.onrender.com"})
 public class ProjectTechnologyController {
 
     @Autowired
