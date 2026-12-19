@@ -12,7 +12,7 @@ import {
 })
 export class ContactService {
 
-  private apiUrl = 'https://portfolio-project-c9p6.vercel.app/api/contactInfo';
+  private apiUrl = 'https://onrender.com/api/contactInfo';
 
   constructor(private http: HttpClient) {}
 

@@ -9,7 +9,7 @@ import { SoftSkillModel } from "../models/softSkills";
     providedIn:'root'
 })
 export class SoftSkillService{
-    private apiUrl = 'https://portfolio-project-c9p6.vercel.app/api/softSkill';
+    private apiUrl = 'https://onrender.com/api/softSkill';
 
     constructor(private http: HttpClient) {}
 

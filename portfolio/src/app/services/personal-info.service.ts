@@ -7,7 +7,7 @@ import { PersonalInfo } from "../models/personal-info";
     providedIn:'root'
 })
 export class PersonalInfoService{
-    private apiUrl = 'https://portfolio-project-c9p6.vercel.app/api/personalInfo';
+    private apiUrl = 'https://onrender.com/api/personalInfo';
 
     constructor(private http: HttpClient) {}
 

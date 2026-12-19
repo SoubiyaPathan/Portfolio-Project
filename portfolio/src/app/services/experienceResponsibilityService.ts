@@ -10,7 +10,7 @@ import { ExperienceResponsibilityModel } from '../models/experience';
 })
 export class ExperienceResponsibilityService {
 
-  private apiUrl = 'https://portfolio-project-c9p6.vercel.app/api/responsibility';
+  private apiUrl = 'https://onrender.com/api/responsibility';
 
   constructor(private http: HttpClient) {}
 
