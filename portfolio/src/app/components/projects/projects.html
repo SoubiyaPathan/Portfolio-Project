@@ -24,7 +24,9 @@
         <!-- <img
           [src]="project.projectImage || 'assets/project-placeholder.png'"
           [alt]="project.projectTitle"> -->
-        <img [src]="'https://portfolio-project-c9p6.vercel.app' + project.projectImage" [alt]="project.projectTitle" />
+        <!-- <img [src]="'https://portfolio-project-c9p6.vercel.app' + project.projectImage" [alt]="project.projectTitle" /> -->
+
+        <img [src]="project.projectImage" [alt]="project.projectTitle" />
 
         <span class="project-category">
           {{ project.projectType }}
