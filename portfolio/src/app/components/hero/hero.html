@@ -52,9 +52,12 @@
       <div class="profile-glow"></div>
 
       <div class="hero-image">
-        <img [src]="personalInfo?.profileImage
+        <!-- <img [src]="personalInfo?.profileImage
             ? 'https://portfolio-project-c9p6.vercel.app' + personalInfo.profileImage
-            : 'assets/profile.png'" alt="Profile Image" />
+            : 'assets/profile.png'" alt="Profile Image" /> -->
+
+        <img [src]="personalInfo?.profileImage || '/Asserts/profile.png'" alt="Soubiya Pathan" />
+
       </div>
 
       <div class="profile-badge">
