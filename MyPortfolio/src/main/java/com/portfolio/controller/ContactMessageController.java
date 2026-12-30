@@ -1,5 +1,6 @@
 package com.portfolio.controller;
 
+import com.portfolio.ServiceImpl.EmailImplService;
 import com.portfolio.dto.ContactMessagesDTO;
 import com.portfolio.entity.ContactInfo;
 import com.portfolio.service.ContactMessageService;
@@ -11,11 +12,40 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/contactInfo")
-@CrossOrigin(originPatterns = {"http://localhost:4200", "https://*.vercel.app", "https://*.onrender.com"})
+@CrossOrigin(originPatterns = { "http://localhost:4200", "https://*.vercel.app", "https://*.onrender.com" })
 public class ContactMessageController {
 
     @Autowired
     private ContactMessageService contactMessageService;
+
+    @Autowired
+    private EmailImplService emailImplService;
+
+    @PostMapping
+    public ResponseEntity<?> saveContact(@RequestBody ContactMessagesDTO contact) {
+
+        // Save contact information in database
+        ContactMessagesDTO savedContact = contactMessageService.saveContacts(contact);
+
+        // Send email notification
+        try {
+            ContactInfo contactInfo = new ContactInfo();
+
+            contactInfo.setVisitorName(savedContact.getVisitorName());
+            contactInfo.setVisitorEmail(savedContact.getVisitorEmail());
+            contactInfo.setSubject(savedContact.getSubject());
+            contactInfo.setMessage(savedContact.getMessage());
+
+            emailImplService.sendContactNotification(contactInfo);
+
+        } catch (Exception e) {
+            System.err.println(
+                    "Email sending failed: " + e.getMessage());
+        }
+
+        return ResponseEntity.ok(
+                "Your message has been submitted successfully!");
+    }
 
     @GetMapping
     public ResponseEntity<List<ContactMessagesDTO>> getAllContacts() {
@@ -31,11 +61,11 @@ public class ContactMessageController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @PostMapping
-    public ResponseEntity<ContactMessagesDTO> saveCertificates(@RequestBody ContactMessagesDTO contactInfoDto) {
+    // @PostMapping
+    // public ResponseEntity<ContactMessagesDTO> saveCertificates(@RequestBody ContactMessagesDTO contactInfoDto) {
 
-        return ResponseEntity.ok(contactMessageService.saveContacts(contactInfoDto));
-    }
+    //     return ResponseEntity.ok(contactMessageService.saveContacts(contactInfoDto));
+    // }
 
     @PutMapping("/{id}")
     public ResponseEntity<ContactMessagesDTO> updateContacts(
