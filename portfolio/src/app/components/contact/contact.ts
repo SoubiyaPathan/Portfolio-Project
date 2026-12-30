@@ -34,51 +34,6 @@ export class Contact {
 
   @ViewChild('contactForm') contactForm!: NgForm;
 
-  // sendMessage(): void {
-
-  //   this.successMessage = '';
-  //   this.errorMessage = '';
-
-  //   if (this.isSubmitting || !this.contactForm.valid) {
-  //     return;
-  //   }
-
-  //   this.isSubmitting = true;
-
-  //   this.contactService.sendMessage(this.contact)
-  //     .pipe(
-  //       finalize(() => {
-  //         this.isSubmitting = false;
-  //       })
-  //     )
-  //     .subscribe({
-
-  //       next: (response) => {
-
-  //         console.log('Contact saved successfully:', response);
-
-  //         // Clear form
-  //         this.contactForm.resetForm({
-  //           visitorName: '',
-  //           visitorEmail: '',
-  //           subject: '',
-  //           message: ''
-  //         });
-
-  //         // Show custom success popup
-  //         this.showSuccessDialog = true;
-  //       },
-
-  //       error: (error: any) => {
-
-  //         console.error('Contact submission error:', error);
-
-  //         this.errorMessage =
-  //           'Unable to send your message. Please try again.';
-  //       }
-  //     });
-  // }
-
   closeSuccessDialog(): void {
     this.showSuccessDialog = false;
   }
