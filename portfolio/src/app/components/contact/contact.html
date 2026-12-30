@@ -33,7 +33,7 @@
       <textarea name="message" [(ngModel)]="contact.message" rows="6" placeholder="Your Message" required minlength="10"
         #message="ngModel"></textarea>
 
-      <small class="error-message" *ngIf="message.invalid && message.touched">
+      <small class="error-message" *ngIf="message.invalid && message.touched" style="color: red;">
         Message must contain at least 10 characters.
       </small>
 

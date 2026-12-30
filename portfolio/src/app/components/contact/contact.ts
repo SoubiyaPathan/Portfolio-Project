@@ -34,12 +34,61 @@ export class Contact {
 
   @ViewChild('contactForm') contactForm!: NgForm;
 
+  // sendMessage(): void {
+
+  //   this.successMessage = '';
+  //   this.errorMessage = '';
+
+  //   if (this.isSubmitting || !this.contactForm.valid) {
+  //     return;
+  //   }
+
+  //   this.isSubmitting = true;
+
+  //   this.contactService.sendMessage(this.contact)
+  //     .pipe(
+  //       finalize(() => {
+  //         this.isSubmitting = false;
+  //       })
+  //     )
+  //     .subscribe({
+
+  //       next: (response) => {
+
+  //         console.log('Contact saved successfully:', response);
+
+  //         // Clear form
+  //         this.contactForm.resetForm({
+  //           visitorName: '',
+  //           visitorEmail: '',
+  //           subject: '',
+  //           message: ''
+  //         });
+
+  //         // Show custom success popup
+  //         this.showSuccessDialog = true;
+  //       },
+
+  //       error: (error: any) => {
+
+  //         console.error('Contact submission error:', error);
+
+  //         this.errorMessage =
+  //           'Unable to send your message. Please try again.';
+  //       }
+  //     });
+  // }
+
+  closeSuccessDialog(): void {
+    this.showSuccessDialog = false;
+  }
+
   sendMessage(): void {
 
     this.successMessage = '';
     this.errorMessage = '';
 
-    if (this.isSubmitting || !this.contactForm.valid) {
+    if (this.isSubmitting || this.contactForm.invalid) {
       return;
     }
 
@@ -49,15 +98,15 @@ export class Contact {
       .pipe(
         finalize(() => {
           this.isSubmitting = false;
+          this.cdr.detectChanges();
         })
       )
       .subscribe({
 
         next: (response) => {
 
-          console.log('Contact saved successfully:', response);
+          console.log('Contact submitted:', response);
 
-          // Clear form
           this.contactForm.resetForm({
             visitorName: '',
             visitorEmail: '',
@@ -65,21 +114,16 @@ export class Contact {
             message: ''
           });
 
-          // Show custom success popup
           this.showSuccessDialog = true;
         },
 
-        error: (error: any) => {
+        error: (error) => {
 
-          console.error('Contact submission error:', error);
+          console.error('Contact submission failed:', error);
 
           this.errorMessage =
             'Unable to send your message. Please try again.';
         }
       });
-  }
-
-  closeSuccessDialog(): void {
-    this.showSuccessDialog = false;
   }
 }

@@ -12,17 +12,14 @@ import {
 })
 export class ContactService {
 
-  private apiUrl = 'https://myportfolio-backend-kcsv.onrender.com/api/contactInfo';
+  private apiUrl = 'http://localhost:8080/api/contactInfo';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
-  sendMessage(contact: ContactModel): Observable<ContactResponseModel> {
 
-    console.log('Contact service called');
-
-    return this.http.post<ContactResponseModel>(
-      this.apiUrl,
-      contact
-    );
+  sendMessage(contact: ContactModel): Observable<string> {
+    return this.http.post(this.apiUrl, contact, {
+      responseType: 'text'
+    });
   }
 }
