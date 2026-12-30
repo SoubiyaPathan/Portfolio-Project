@@ -21,27 +21,44 @@ public class ContactMessageController {
     @Autowired
     private EmailImplService emailImplService;
 
+    // @PostMapping
+    // public ResponseEntity<?> saveContact(@RequestBody ContactMessagesDTO contact)
+    // {
+
+    // // Save contact information in database
+    // ContactMessagesDTO savedContact =
+    // contactMessageService.saveContacts(contact);
+
+    // // Send email notification
+    // try {
+    // ContactInfo contactInfo = new ContactInfo();
+
+    // contactInfo.setVisitorName(savedContact.getVisitorName());
+    // contactInfo.setVisitorEmail(savedContact.getVisitorEmail());
+    // contactInfo.setSubject(savedContact.getSubject());
+    // contactInfo.setMessage(savedContact.getMessage());
+
+    // emailImplService.sendContactNotification(contactInfo);
+
+    // } catch (Exception e) {
+    // System.err.println(
+    // "Email sending failed: " + e.getMessage());
+    // }
+
+    // return ResponseEntity.ok(
+    // "Your message has been submitted successfully!");
+    // }
+
     @PostMapping
-    public ResponseEntity<?> saveContact(@RequestBody ContactMessagesDTO contact) {
+    public ResponseEntity<?> saveContact(
+            @RequestBody ContactMessagesDTO contact) {
 
         // Save contact information in database
         ContactMessagesDTO savedContact = contactMessageService.saveContacts(contact);
 
-        // Send email notification
-        try {
-            ContactInfo contactInfo = new ContactInfo();
-
-            contactInfo.setVisitorName(savedContact.getVisitorName());
-            contactInfo.setVisitorEmail(savedContact.getVisitorEmail());
-            contactInfo.setSubject(savedContact.getSubject());
-            contactInfo.setMessage(savedContact.getMessage());
-
-            emailImplService.sendContactNotification(contactInfo);
-
-        } catch (Exception e) {
-            System.err.println(
-                    "Email sending failed: " + e.getMessage());
-        }
+        // Email temporarily disabled for testing
+        System.out.println(
+                "Contact saved successfully. Email disabled.");
 
         return ResponseEntity.ok(
                 "Your message has been submitted successfully!");
@@ -62,9 +79,10 @@ public class ContactMessageController {
     }
 
     // @PostMapping
-    // public ResponseEntity<ContactMessagesDTO> saveCertificates(@RequestBody ContactMessagesDTO contactInfoDto) {
+    // public ResponseEntity<ContactMessagesDTO> saveCertificates(@RequestBody
+    // ContactMessagesDTO contactInfoDto) {
 
-    //     return ResponseEntity.ok(contactMessageService.saveContacts(contactInfoDto));
+    // return ResponseEntity.ok(contactMessageService.saveContacts(contactInfoDto));
     // }
 
     @PutMapping("/{id}")
